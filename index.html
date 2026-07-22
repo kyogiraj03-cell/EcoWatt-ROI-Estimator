@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoWatt - Residential Solar & Financial ROI Estimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-container">
+            <h1>EcoWatt</h1>
+            <p>Residential Solar & Financial ROI Estimator</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        
+        <section class="calculator-section" aria-labelledby="calc-title">
+            <h2 id="calc-title" class="sr-only">Solar Estimator Input Form</h2>
+            
+            <form id="solar-form" novalidate>
+                <div class="form-group">
+                    <label for="monthly-bill">Average Monthly Electricity Bill (₹)</label>
+                    <input type="number" id="monthly-bill" name="monthlyBill" min="1" required placeholder="e.g., 3000">
+                </div>
+
+                <div class="form-group">
+                    <label for="roof-size">Available Roof Space (sq. ft.)</label>
+                    <input type="number" id="roof-size" name="roofSize" min="10" required placeholder="e.g., 500">
+                </div>
+
+                <div class="form-group">
+                    <label for="sunlight-hours">Average Daily Sunlight Hours</label>
+                    <input type="number" id="sunlight-hours" name="sunlightHours" min="1" max="24" step="0.1" required placeholder="e.g., 5.0">
+                </div>
+
+                <button type="submit" class="btn-submit">Calculate ROI</button>
+            </form>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-title" aria-live="polite">
+            <h2 id="results-title">Your Estimated Savings</h2>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>Panels Needed</h3>
+                    <p class="result-value"><span id="output-panels">--</span> panels</p>
+                </div>
+                <div class="result-card">
+                    <h3>Physical Space Required</h3>
+                    <p class="result-value"><span id="output-space">--</span> sq. ft.</p>
+                </div>
+                <div class="result-card">
+                    <h3>Estimated Upfront Cost</h3>
+                    <p class="result-value">₹<span id="output-cost">--</span></p>
+                </div>
+                <div class="result-card highlight">
+                    <h3>Payback Period (ROI)</h3>
+                    <p class="result-value"><span id="output-roi">--</span> years</p>
+                </div>
+            </div>
+            
+            <button id="btn-save" class="btn-secondary" disabled>Save This Estimate</button>
+        </section>
+
+        <aside class="history-section" aria-labelledby="history-title">
+            <h2 id="history-title">Saved Configurations</h2>
+            <div id="history-list" class="history-list">
+                <p class="empty-state">No saved estimates yet. Run a calculation and save it to compare!</p>
+            </div>
+            <button id="btn-clear-history" class="btn-danger hidden">Clear All History</button>
+        </aside>
+
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 EcoWatt. Engineered with vanilla HTML, CSS, and JS.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
